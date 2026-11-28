@@ -1,0 +1,43 @@
+{
+  "name": "GLRC Tech",
+  "tagline": "Explore Beyond the Ordinary",
+  "tamilTagline": "சாதாரணத்தைத் தாண்டி பாருங்கள்",
+  "description": "Tamil stories, science, AI and mystery — a cosmic universe where temple light meets future tech. Watch the films.",
+  "social": {
+    "youtube": "https://www.youtube.com/@GLRCTech",
+    "instagram": "https://www.instagram.com/glrctech.ai/",
+    "facebook": "https://www.facebook.com/glrctech"
+  },
+  "clusters": [
+    {
+      "id": "ai-tech",
+      "label": "AI & Tech",
+      "tamil": "ஏஐ மற்றும் டெக்",
+      "blurb": "The machines that will rewrite tomorrow."
+    },
+    {
+      "id": "science-space",
+      "label": "Science & Space",
+      "tamil": "அறிவியல் மற்றும் விண்வெளி",
+      "blurb": "Black holes, sunlight, and the rules of the cosmos."
+    },
+    {
+      "id": "mystery-facts",
+      "label": "Mystery & Facts",
+      "tamil": "மிஸ்டரி மற்றும் உண்மைகள்",
+      "blurb": "Horror, thrillers, and questions that refuse to sleep."
+    },
+    {
+      "id": "business-finance",
+      "label": "Business & Finance",
+      "tamil": "வணிகம் மற்றும் நிதி",
+      "blurb": "Money, markets, and the stories behind them."
+    },
+    {
+      "id": "stories",
+      "label": "Stories & More",
+      "tamil": "கதைகள் மற்றும் மேலும்",
+      "blurb": "Family, folklore, and films that stay with you."
+    }
+  ]
+}
