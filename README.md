@@ -23,7 +23,7 @@ npx vercel --prod --yes
 Paste these env vars in the Vercel project (Settings → Environment Variables):
 
 - `UNLOCK_SECRET` — any long random string
-- `STUDIO_PIN` — PIN for `/studio` (local default is `GLRC-STUDIO`)
+- `STUDIO_PIN` — PIN for `/studio` (local default is `TEST`)
 - `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH` — only needed so Creator Studio uploads survive on Vercel (commits files back to GitHub, then Vercel redeploys)
 
 The command prints a `*.vercel.app` URL. Put that URL in every YouTube description.
