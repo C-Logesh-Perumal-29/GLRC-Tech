@@ -22,12 +22,14 @@ function typeLabel(resource: Resource) {
 }
 
 export function StudioFiles({
+  active,
   files,
   busy,
   onBusy,
   onStatus,
   onFiles,
 }: {
+  active: boolean;
   files: Resource[];
   busy: boolean;
   onBusy: (value: boolean) => void;
@@ -39,6 +41,7 @@ export function StudioFiles({
   const [draft, setDraft] = useState(emptyDraft);
   const [picked, setPicked] = useState("");
   const [query, setQuery] = useState("");
+  const [clusterFilter, setClusterFilter] = useState<"all" | ClusterId>("all");
   const [fileLabel, setFileLabel] = useState("");
   const [pendingDelete, setPendingDelete] = useState<Resource | null>(null);
 
@@ -58,8 +61,12 @@ export function StudioFiles({
         ...cluster,
         items: visible.filter((item) => item.cluster === cluster.id),
       }))
-      .filter((group) => group.items.length > 0);
-  }, [files, query]);
+      .filter(
+        (group) =>
+          group.items.length > 0 &&
+          (clusterFilter === "all" || group.id === clusterFilter),
+      );
+  }, [files, query, clusterFilter]);
 
   const scrollToForm = () => {
     formCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -142,11 +149,13 @@ export function StudioFiles({
   };
 
   return (
-    <>
+    <div
+      className={`${active ? "grid" : "hidden"} mt-4 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(360px,420px)]`}
+    >
       <section
         id="studio-files"
         ref={formCardRef}
-        className="card-gold relative z-30 overflow-visible rounded-[28px] p-6"
+        className="card-gold studio-scroll relative z-30 order-2 max-h-[calc(100dvh-12.5rem)] rounded-[28px] p-5 sm:p-6 lg:sticky lg:top-5"
       >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -231,70 +240,89 @@ export function StudioFiles({
         </form>
       </section>
 
-      <section className="card-gold relative z-10 rounded-[28px] p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-xl text-gold-light">Vault files</h2>
-            <p className="mt-1 text-sm text-muted">
-              {files.length} {files.length === 1 ? "file" : "files"} — grouped by cluster.
-            </p>
-          </div>
+      <section className="card-gold relative z-10 order-1 flex max-h-[calc(100dvh-12.5rem)] min-h-80 flex-col overflow-hidden rounded-[28px] p-5 sm:p-6">
+        <div className="shrink-0">
+          <h2 className="font-display text-xl text-gold-light">Vault files</h2>
+          <p className="mt-1 text-sm text-muted">
+            Click a file to edit it. Add a new one with the form.
+          </p>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search files"
-            className="max-w-xs"
+            className="mt-3 w-full"
           />
         </div>
+        <div className="mt-3 flex shrink-0 gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            className={`cluster-chip shrink-0 ${clusterFilter === "all" ? "!border-gold !bg-gold/15" : ""}`}
+            onClick={() => setClusterFilter("all")}
+          >
+            All {files.length}
+          </button>
+          {clusters.map((cluster) => {
+            const count = files.filter((item) => item.cluster === cluster.id).length;
+            if (!count) return null;
+            return (
+              <button
+                key={cluster.id}
+                type="button"
+                className={`cluster-chip shrink-0 ${
+                  clusterFilter === cluster.id ? "!border-gold !bg-gold/15" : ""
+                }`}
+                onClick={() => setClusterFilter(cluster.id)}
+              >
+                {cluster.label} {count}
+              </button>
+            );
+          })}
+        </div>
 
-        <div className="mt-6 space-y-7">
+        <div className="studio-scroll mt-3 min-h-0 flex-1 space-y-5 pr-1">
           {groups.length === 0 ? (
             <p className="text-sm text-muted">
               {files.length === 0
-                ? "No files yet. Add a PDF, Word doc, or image above."
+                ? "No files yet. Add a PDF, Word doc, or image with the form."
                 : "No files match that search."}
             </p>
           ) : (
             groups.map((group) => (
               <div key={group.id}>
-                <p className="text-[10px] tracking-[0.18em] text-gold uppercase">
+                <p className="sticky top-0 z-10 bg-[#07111f]/95 py-2 text-[10px] tracking-[0.18em] text-gold uppercase backdrop-blur">
                   {group.label}
                   <span className="ml-2 text-muted">{group.items.length}</span>
                 </p>
-                <ul className="mt-3 space-y-2">
+                <ul className="space-y-2">
                   {group.items.map((item) => {
-                    const active = picked === item.id;
                     return (
                       <li
                         key={item.id}
-                        className={`flex flex-wrap items-center gap-3 rounded-2xl border px-4 py-3 ${
-                          active
+                        onClick={() => startEdit(item)}
+                        className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-3 py-2.5 ${
+                          picked === item.id
                             ? "border-gold bg-gold/10"
-                            : "border-gold/15 bg-[rgba(2,6,23,0.45)]"
+                            : "border-gold/15 bg-[rgba(2,6,23,0.45)] hover:border-gold/40"
                         }`}
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-ink">{item.title}</p>
-                          <p className="mt-0.5 text-[11px] tracking-[0.12em] text-muted uppercase">
-                            {typeLabel(item)} · {item.file}
+                          <p className="line-clamp-2 text-[15px] leading-snug text-ink">{item.title}</p>
+                          <p className="mt-1 text-xs text-muted">
+                            <span className="text-gold">{typeLabel(item)}</span>
+                            <span className="mx-1.5">·</span>
+                            {item.file}
                           </p>
                         </div>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            className="btn-ghost !px-3 !py-1.5 text-[10px]"
-                            onClick={() => startEdit(item)}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            className="btn-ghost !border-rose-400/40 !px-3 !py-1.5 text-[10px] !text-rose-200"
-                            onClick={() => setPendingDelete(item)}
-                          >
-                            Delete
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          className="btn-ghost shrink-0 !border-rose-400/40 !px-3 !py-1.5 text-[10px] !text-rose-200"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setPendingDelete(item);
+                          }}
+                        >
+                          Delete
+                        </button>
                       </li>
                     );
                   })}
@@ -340,6 +368,6 @@ export function StudioFiles({
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }

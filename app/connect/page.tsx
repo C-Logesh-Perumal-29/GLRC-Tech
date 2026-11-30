@@ -41,7 +41,7 @@ export default function ConnectPage() {
       </p>
 
       <div className="mt-12 grid gap-5">
-        {doors.map((door) => {
+        {doors.map((door, index) => {
           const Icon = door.icon;
           return (
             <a
@@ -49,7 +49,8 @@ export default function ConnectPage() {
               href={door.href}
               target="_blank"
               rel="noreferrer"
-              className="card-gold flex flex-col items-start gap-5 rounded-[28px] p-6 sm:flex-row sm:items-center"
+              className="rise-in lift card-gold flex flex-col items-start gap-5 rounded-[28px] p-6 sm:flex-row sm:items-center"
+              style={{ animationDelay: `${index * 80}ms` }}
             >
               <div className="grid h-14 w-14 place-items-center rounded-2xl border border-gold/30 bg-gold/10 text-gold-light">
                 <Icon />
@@ -64,7 +65,7 @@ export default function ConnectPage() {
         })}
       </div>
 
-      <div className="relative mt-14 overflow-hidden rounded-[32px] border border-gold/20 p-8">
+      <div className="rise-in relative mt-14 overflow-hidden rounded-[32px] border border-gold/20 p-8" style={{ animationDelay: "240ms" }}>
         <Image src="/brand/cover.webp" alt="" fill className="object-cover opacity-30" />
         <div className="relative">
           <p className="font-display text-2xl text-gold-light">Drop this URL in every description.</p>

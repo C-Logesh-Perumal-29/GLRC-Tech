@@ -1,5 +1,6 @@
 import { ClusterPills, FormatPills } from "@/components/cluster-pills";
 import { VideoCard } from "@/components/video-card";
+import { WatchShelf } from "@/components/watch-shelf";
 import { clusters, seriesLabels, videos } from "@/lib/content";
 import type { ClusterId, Video } from "@/lib/types";
 
@@ -30,7 +31,7 @@ function Grid({
     <div
       className={
         portrait
-          ? "grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10"
+          ? "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
           : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       }
     >
@@ -67,17 +68,27 @@ export default async function WatchPage({ searchParams }: Props) {
     format,
   };
 
+  const shelves =
+    !format && !cluster && !series
+      ? clusters
+          .map((item) => ({
+            ...item,
+            films: shorts.filter((video) => video.cluster === item.id),
+          }))
+          .filter((item) => item.films.length > 0)
+      : [];
+
   return (
-    <div className="page-enter mx-auto max-w-7xl px-6 pt-28 pb-16">
+    <div className="page-enter mx-auto max-w-7xl px-6 pt-24 pb-16">
       <p className="text-[11px] tracking-[0.28em] text-gold uppercase">Universe</p>
-      <h1 className="font-display gold-text mt-3 text-4xl sm:text-6xl">
+      <h1 className="font-display gold-text mt-2 text-4xl sm:text-5xl">
         {heading(cluster?.label, format)}
       </h1>
-      <p className="mt-4 max-w-2xl text-muted">
+      <p className="mt-3 max-w-2xl text-muted">
         {cluster?.blurb ||
           "GLRC films and shorts, lined up the way they play on YouTube. Tap a card to watch it here."}
       </p>
-      <div className="mt-8 space-y-3">
+      <div className="sticky top-16 z-30 -mx-6 mt-6 space-y-3 border-y border-gold/10 bg-[#020617]/75 px-6 py-3 backdrop-blur-xl">
         <FormatPills active={format} cluster={cluster?.id} series={series} />
         <ClusterPills active={cluster?.id as ClusterId | undefined} format={format} series={series} />
       </div>
@@ -113,7 +124,23 @@ export default async function WatchPage({ searchParams }: Props) {
         </section>
       ) : null}
 
-      {format !== "video" && shorts.length > 0 ? (
+      {format !== "video" && shelves.length > 0
+        ? shelves.map((shelf) => (
+            <div key={shelf.id} className="mt-12">
+              <WatchShelf
+                title={shelf.label}
+                count={shelf.films.length}
+                href={`/watch?cluster=${shelf.id}&format=short`}
+              >
+                {shelf.films.map((video, i) => (
+                  <VideoCard key={video.slug} video={video} index={i} />
+                ))}
+              </WatchShelf>
+            </div>
+          ))
+        : null}
+
+      {format !== "video" && shelves.length === 0 && shorts.length > 0 ? (
         <section className="mt-14">
           {format !== "short" ? (
             <div className="mb-5">

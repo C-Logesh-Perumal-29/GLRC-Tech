@@ -25,10 +25,10 @@ export function Footer() {
         <div>
           <p className="text-[11px] tracking-[0.22em] text-gold uppercase">Universe</p>
           <div className="mt-4 grid gap-2 text-sm text-muted">
-            <Link href="/watch">Watch</Link>
-            <Link href="/vault">Vault</Link>
-            <Link href="/about">About</Link>
-            <Link href="/connect">Connect</Link>
+            <Link href="/watch" className="soft-link">Watch</Link>
+            <Link href="/vault" className="soft-link">Vault</Link>
+            <Link href="/about" className="soft-link">About</Link>
+            <Link href="/connect" className="soft-link">Connect</Link>
           </div>
         </div>
         <div>
@@ -36,21 +36,21 @@ export function Footer() {
           <div className="mt-4 flex gap-3">
             <a
               href={site.social.youtube}
-              className="grid h-10 w-10 place-items-center rounded-full border border-gold/25 text-gold-light"
+              className="grid h-10 w-10 place-items-center rounded-full border border-gold/25 text-gold-light transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
               aria-label="YouTube"
             >
               <YoutubeIcon />
             </a>
             <a
               href={site.social.instagram}
-              className="grid h-10 w-10 place-items-center rounded-full border border-gold/25 text-gold-light"
+              className="grid h-10 w-10 place-items-center rounded-full border border-gold/25 text-gold-light transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
               aria-label="Instagram"
             >
               <InstagramIcon />
             </a>
             <a
               href={site.social.facebook}
-              className="grid h-10 w-10 place-items-center rounded-full border border-gold/25 text-gold-light"
+              className="grid h-10 w-10 place-items-center rounded-full border border-gold/25 text-gold-light transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
               aria-label="Facebook"
             >
               <FacebookIcon />

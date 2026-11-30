@@ -88,11 +88,12 @@ export function ClusterPortals() {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      {clusters.map((cluster) => (
+      {clusters.map((cluster, index) => (
         <Link
           key={cluster.id}
           href={`/watch?cluster=${cluster.id}`}
-          className="card-gold group relative overflow-hidden rounded-3xl p-5"
+          className="rise-in lift card-gold group relative overflow-hidden rounded-3xl p-5"
+          style={{ animationDelay: `${index * 60}ms` }}
         >
           <div
             className={`absolute inset-0 bg-gradient-to-br ${art[cluster.id]} opacity-70 transition group-hover:opacity-100`}

@@ -18,21 +18,30 @@ const typeLabel: Record<Resource["type"], string> = {
   other: "File",
 };
 
-export function ResourceCard({ resource }: { resource: Resource }) {
+export function ResourceCard({
+  resource,
+  index = 0,
+}: {
+  resource: Resource;
+  index?: number;
+}) {
   const cluster = getCluster(resource.cluster);
   const video = resource.videoSlug ? getVideo(resource.videoSlug) : null;
   const Icon = icons[resource.type] || FileText;
   const href = `/api/download?id=${encodeURIComponent(resource.id)}`;
 
   return (
-    <article className="card-gold flex flex-col overflow-hidden rounded-3xl">
+    <article
+      className="rise-in lift card-gold flex flex-col overflow-hidden rounded-3xl"
+      style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
+    >
       {resource.type === "image" ? (
         <div className="relative aspect-[16/10] bg-navy">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`${href}&preview=1`}
             alt=""
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition duration-700 hover:scale-105"
           />
         </div>
       ) : (

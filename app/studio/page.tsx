@@ -39,6 +39,8 @@ export default function StudioPage() {
   const [catalog, setCatalog] = useState<Video[]>([]);
   const [files, setFiles] = useState<Resource[]>([]);
   const [query, setQuery] = useState("");
+  const [clusterFilter, setClusterFilter] = useState<"all" | ClusterId>("all");
+  const [panel, setPanel] = useState<"films" | "files">("films");
   const [pendingDelete, setPendingDelete] = useState<Video | null>(null);
   const [preview, setPreview] = useState<{ title: string; thumbnail: string } | null>(
     null,
@@ -108,8 +110,12 @@ export default function StudioPage() {
           .slice()
           .sort((a, b) => b.order - a.order),
       }))
-      .filter((group) => group.films.length > 0);
-  }, [catalog, query]);
+      .filter(
+        (group) =>
+          group.films.length > 0 &&
+          (clusterFilter === "all" || group.id === clusterFilter),
+      );
+  }, [catalog, query, clusterFilter]);
 
   const login = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -162,6 +168,7 @@ export default function StudioPage() {
   };
 
   const startAdd = () => {
+    setPanel("films");
     setPicked("");
     setDraft(emptyDraft);
     setPreview(null);
@@ -235,8 +242,8 @@ export default function StudioPage() {
 
   if (!authed) {
     return (
-      <div className="mx-auto grid min-h-screen max-w-md place-items-center px-6">
-        <form onSubmit={login} className="card-gold w-full rounded-[28px] p-8">
+      <div className="page-enter mx-auto grid min-h-screen max-w-md place-items-center px-6">
+        <form onSubmit={login} className="rise-in card-gold w-full rounded-[28px] p-8">
           <p className="font-display text-2xl text-gold-light">Creator Studio</p>
           <p className="mt-2 text-sm text-muted">PIN locked. Add films and Vault files anytime.</p>
           <div className="relative mt-6">
@@ -267,8 +274,8 @@ export default function StudioPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-10">
-      <div className="flex items-center justify-between gap-4">
+    <div className="page-enter mx-auto flex max-w-[1440px] flex-col px-4 py-5 sm:px-6">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-[11px] tracking-[0.22em] text-gold uppercase">GLRC</p>
           <h1 className="font-display text-3xl text-gold-light">Creator Studio</h1>
@@ -282,33 +289,37 @@ export default function StudioPage() {
           >
             Pull uploads
           </button>
-          <button onClick={startAdd} className="btn-ghost !py-2 text-[10px]" type="button">
-            Add film
-          </button>
-          <button
-            onClick={() =>
-              document.getElementById("studio-files")?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              })
-            }
-            className="btn-ghost !py-2 text-[10px]"
-            type="button"
-          >
-            Add file
-          </button>
           <button onClick={logout} className="btn-ghost !py-2 text-[10px]" type="button">
             Lock
           </button>
         </div>
       </div>
-      {status ? <p className="mt-4 text-sm text-gold-light">{status}</p> : null}
+      <div className="mt-4 flex shrink-0 gap-2">
+        <button
+          type="button"
+          className={panel === "films" ? "btn-gold !py-2 text-[10px]" : "btn-ghost !py-2 text-[10px]"}
+          onClick={() => setPanel("films")}
+        >
+          Films {catalog.length}
+        </button>
+        <button
+          type="button"
+          className={panel === "files" ? "btn-gold !py-2 text-[10px]" : "btn-ghost !py-2 text-[10px]"}
+          onClick={() => setPanel("files")}
+        >
+          Vault {files.length}
+        </button>
+      </div>
+      {status ? (
+        <p className="mt-3 shrink-0 text-sm text-gold-light">{status}</p>
+      ) : null}
 
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
-      <div className="min-w-0 space-y-6">
+      <div
+        className={`${panel === "films" ? "grid" : "hidden"} mt-4 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(360px,420px)]`}
+      >
       <section
         ref={formCardRef}
-        className="card-gold relative z-30 overflow-visible rounded-[28px] p-6"
+        className="card-gold studio-scroll relative z-30 order-2 max-h-[calc(100dvh-12.5rem)] rounded-[28px] p-5 sm:p-6 lg:sticky lg:top-5"
       >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -318,7 +329,7 @@ export default function StudioPage() {
             <p className="mt-1 text-sm text-muted">
               {editing
                 ? `Updating ${preview?.title || picked}. Title and thumbnail refresh from YouTube.`
-                : "Paste the YouTube link, pick a cluster and shape. Title and thumbnail come from YouTube — free, no upload."}
+                : "Paste a YouTube link. The title and thumbnail come from YouTube."}
             </p>
           </div>
           {editing ? (
@@ -420,66 +431,96 @@ export default function StudioPage() {
         </form>
       </section>
 
-      <section className="card-gold relative z-10 rounded-[28px] p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-xl text-gold-light">Catalog</h2>
-            <p className="mt-1 text-sm text-muted">
-              {catalog.length} films — grouped so you can jump in, edit, or delete.
-            </p>
-          </div>
+      <section className="card-gold relative z-10 order-1 flex max-h-[calc(100dvh-12.5rem)] min-h-80 flex-col overflow-hidden rounded-[28px] p-5 sm:p-6">
+        <div className="shrink-0">
+          <h2 className="font-display text-xl text-gold-light">Films</h2>
+          <p className="mt-1 text-sm text-muted">
+            Click a film to edit it. Scroll this card for the rest.
+          </p>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search title, slug, URL"
-            className="max-w-xs"
+            placeholder="Search title, slug, or URL"
+            className="mt-3 w-full"
           />
         </div>
+        <div className="mt-3 flex shrink-0 gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            className={`cluster-chip shrink-0 ${clusterFilter === "all" ? "!border-gold !bg-gold/15" : ""}`}
+            onClick={() => setClusterFilter("all")}
+          >
+            All {catalog.length}
+          </button>
+          {clusters.map((cluster) => {
+            const count = catalog.filter((video) => video.cluster === cluster.id).length;
+            if (!count) return null;
+            return (
+              <button
+                key={cluster.id}
+                type="button"
+                className={`cluster-chip shrink-0 ${
+                  clusterFilter === cluster.id ? "!border-gold !bg-gold/15" : ""
+                }`}
+                onClick={() => setClusterFilter(cluster.id)}
+              >
+                {cluster.label} {count}
+              </button>
+            );
+          })}
+        </div>
 
-        <div className="mt-6 space-y-7">
+        <div className="studio-scroll mt-3 min-h-0 flex-1 space-y-5 pr-1">
           {groups.length === 0 ? (
             <p className="text-sm text-muted">No films match that search.</p>
           ) : (
             groups.map((group) => (
               <div key={group.id}>
-                <p className="text-[10px] tracking-[0.18em] text-gold uppercase">
+                <p className="sticky top-0 z-10 bg-[#07111f]/95 py-2 text-[10px] tracking-[0.18em] text-gold uppercase backdrop-blur">
                   {group.label}
                   <span className="ml-2 text-muted">{group.films.length}</span>
                 </p>
-                <ul className="mt-3 space-y-2">
+                <ul className="space-y-2">
                   {group.films.map((video) => {
                     const active = picked === video.slug;
                     return (
                       <li
                         key={video.slug}
-                        className={`flex flex-wrap items-center gap-3 rounded-2xl border px-4 py-3 ${
+                        onClick={() => startEdit(video)}
+                        className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-3 py-2.5 ${
                           active
                             ? "border-gold bg-gold/10"
-                            : "border-gold/15 bg-[rgba(2,6,23,0.45)]"
+                            : "border-gold/15 bg-[rgba(2,6,23,0.45)] hover:border-gold/40"
                         }`}
                       >
+                        <div className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-navy">
+                          <YtThumb
+                            video={video}
+                            alt=""
+                            sizes="112px"
+                            className="object-cover"
+                          />
+                        </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-ink">{video.title}</p>
-                          <p className="mt-0.5 text-[11px] tracking-[0.12em] text-muted uppercase">
-                            {kindLabel(video)} · {video.slug}
+                          <p className="line-clamp-2 text-[15px] leading-snug text-ink">
+                            {video.title}
+                          </p>
+                          <p className="mt-1 text-xs text-muted">
+                            <span className="text-gold">{kindLabel(video)}</span>
+                            <span className="mx-1.5">·</span>
+                            {video.slug}
                           </p>
                         </div>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            className="btn-ghost !px-3 !py-1.5 text-[10px]"
-                            onClick={() => startEdit(video)}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            className="btn-ghost !border-rose-400/40 !px-3 !py-1.5 text-[10px] !text-rose-200"
-                            onClick={() => setPendingDelete(video)}
-                          >
-                            Delete
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          className="btn-ghost shrink-0 !border-rose-400/40 !px-3 !py-1.5 text-[10px] !text-rose-200"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setPendingDelete(video);
+                          }}
+                        >
+                          Delete
+                        </button>
                       </li>
                     );
                   })}
@@ -492,16 +533,14 @@ export default function StudioPage() {
 
       </div>
 
-      <div className="min-w-0 space-y-6">
       <StudioFiles
+        active={panel === "files"}
         files={files}
         busy={busy}
         onBusy={setBusy}
         onStatus={setStatus}
         onFiles={setFiles}
       />
-      </div>
-      </div>
 
       {pendingDelete ? (
         <div

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export type GoldSelectOption = { value: string; label: string };
 export type GoldSelectGroup = { label: string; options: GoldSelectOption[] };
@@ -26,19 +27,51 @@ export function GoldSelect({
 }) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [internal, setInternal] = useState(defaultValue);
+  const [menu, setMenu] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const current = value ?? internal;
   const rows = groups?.length ? groups : [{ label: "", options }];
   const selected = rows.flatMap((row) => row.options).find((opt) => opt.value === current);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target) || menuRef.current?.contains(target)) return;
+      setOpen(false);
     };
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const button = buttonRef.current;
+      if (!button) return;
+      const rect = button.getBoundingClientRect();
+      const gap = 6;
+      const below = window.innerHeight - rect.bottom - gap - 12;
+      const above = rect.top - gap - 12;
+      const openUp = below < 160 && above > below;
+      const maxHeight = Math.max(120, Math.min(288, openUp ? above : below));
+      setMenu({
+        top: openUp ? rect.top - gap - maxHeight : rect.bottom + gap,
+        left: rect.left,
+        width: rect.width,
+        maxHeight,
+      });
+    };
+    place();
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [open]);
 
   const pick = (next: string) => {
     if (value === undefined) setInternal(next);
@@ -53,6 +86,7 @@ export function GoldSelect({
     >
       <input type="hidden" name={name} value={current} />
       <button
+        ref={buttonRef}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -84,11 +118,14 @@ export function GoldSelect({
           />
         </svg>
       </button>
-      {open ? (
+      {open && menu
+        ? createPortal(
         <ul
+          ref={menuRef}
           id={listId}
           role="listbox"
-          className="absolute top-[calc(100%+0.4rem)] right-0 left-0 z-50 max-h-72 overflow-auto rounded-2xl border border-gold/35 bg-navy-2 p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.5)]"
+          className="fixed z-50 overflow-auto rounded-2xl border border-gold/35 bg-navy-2 p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.5)]"
+          style={{ top: menu.top, left: menu.left, width: menu.width, maxHeight: menu.maxHeight }}
         >
           {rows.map((group) => (
             <li key={group.label || "options"}>
@@ -115,8 +152,10 @@ export function GoldSelect({
               ))}
             </li>
           ))}
-        </ul>
-      ) : null}
+        </ul>,
+          document.body,
+        )
+        : null}
     </div>
   );
 }

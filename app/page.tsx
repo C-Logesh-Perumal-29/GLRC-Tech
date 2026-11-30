@@ -14,7 +14,7 @@ export default function HomePage() {
     <div className="page-enter">
       <Hero />
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="rise-in mx-auto max-w-7xl px-6 py-20" style={{ animationDelay: "80ms" }}>
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="text-[11px] tracking-[0.28em] text-gold uppercase">Five worlds</p>
@@ -26,7 +26,7 @@ export default function HomePage() {
         <ClusterPortals />
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-10">
+      <section className="rise-in mx-auto max-w-7xl px-6 py-10" style={{ animationDelay: "140ms" }}>
         <div className="mb-8 flex items-end justify-between">
           <div>
             <p className="text-[11px] tracking-[0.28em] text-gold uppercase">Featured</p>
@@ -47,7 +47,7 @@ export default function HomePage() {
             </div>
           ) : null}
           {featuredShorts.length > 0 ? (
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {featuredShorts.map((video, i) => (
                 <VideoCard key={video.slug} video={video} index={i} />
               ))}
@@ -56,7 +56,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-2">
+      <section className="rise-in mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-2" style={{ animationDelay: "180ms" }}>
         <div className="relative">
           <div className="absolute -inset-6 rounded-[40px] bg-gold/10 blur-2xl" />
           <Image
@@ -64,7 +64,7 @@ export default function HomePage() {
             alt="GLRC Tech creator"
             width={720}
             height={720}
-            className="relative rounded-[36px] border border-gold/25 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
+            className="relative rounded-[36px] border border-gold/25 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.45)] transition duration-700 hover:scale-[1.02]"
           />
         </div>
         <div>

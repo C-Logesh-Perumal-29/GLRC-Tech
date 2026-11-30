@@ -389,7 +389,7 @@
     "orientation": "landscape",
     "youtubeUrl": "https://www.youtube.com/watch?v=aUSCtIj-Du0",
     "featured": true,
-    "order": 65
+    "order": 66
   },
   {
     "slug": "computer-vision-ep01",
@@ -403,7 +403,7 @@
     "episode": 1,
     "youtubeUrl": "https://www.youtube.com/watch?v=tMxA8Kyh2_g",
     "featured": true,
-    "order": 64
+    "order": 65
   },
   {
     "slug": "paavathin-nizhal-complete",
@@ -416,7 +416,7 @@
     "series": "paavathin-nizhal",
     "youtubeUrl": "https://www.youtube.com/watch?v=uXDxQ0HycU8",
     "featured": true,
-    "order": 63
+    "order": 64
   },
   {
     "slug": "halloween-pets",
@@ -428,7 +428,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/iJ-mPxBlXEM",
     "featured": true,
-    "order": 62
+    "order": 63
   },
   {
     "slug": "memory-shop",
@@ -440,7 +440,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/eITEh8c1nF4",
     "featured": true,
-    "order": 61
+    "order": 62
   },
   {
     "slug": "three-faiths-one-street",
@@ -452,7 +452,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/Omf6SaBHjjg",
     "featured": false,
-    "order": 60
+    "order": 61
   },
   {
     "slug": "hostel-ghost-prank",
@@ -464,7 +464,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/n6PJyC2HWkc",
     "featured": false,
-    "order": 59
+    "order": 60
   },
   {
     "slug": "snoring-concert",
@@ -476,7 +476,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/uyNB1b5CUxE",
     "featured": false,
-    "order": 58
+    "order": 59
   },
   {
     "slug": "street-fight",
@@ -488,7 +488,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/0j1ooxyLLSY",
     "featured": true,
-    "order": 57
+    "order": 58
   },
   {
     "slug": "anu-kaaran-2",
@@ -502,7 +502,7 @@
     "episode": 2,
     "youtubeUrl": "https://www.youtube.com/shorts/VKvD34C_EgM",
     "featured": false,
-    "order": 56
+    "order": 57
   },
   {
     "slug": "shadow-that-lived",
@@ -514,7 +514,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/o7F31Q7KEEI",
     "featured": false,
-    "order": 55
+    "order": 56
   },
   {
     "slug": "anu-kaaran-1",
@@ -528,7 +528,7 @@
     "episode": 1,
     "youtubeUrl": "https://www.youtube.com/shorts/-pPEGDh093I",
     "featured": true,
-    "order": 54
+    "order": 55
   },
   {
     "slug": "four-friends-room",
@@ -540,7 +540,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/qqpwzWp3xYk",
     "featured": false,
-    "order": 53
+    "order": 54
   },
   {
     "slug": "exam-day",
@@ -552,7 +552,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/PKc3EwmEsIw",
     "featured": false,
-    "order": 52
+    "order": 53
   },
   {
     "slug": "paavathin-nizhal-5",
@@ -566,7 +566,7 @@
     "episode": 5,
     "youtubeUrl": "https://www.youtube.com/shorts/MDoZWBJJXHA",
     "featured": false,
-    "order": 51
+    "order": 52
   },
   {
     "slug": "paavathin-nizhal-4",
@@ -580,7 +580,7 @@
     "episode": 4,
     "youtubeUrl": "https://www.youtube.com/shorts/bzj-c28xXmM",
     "featured": false,
-    "order": 50
+    "order": 51
   },
   {
     "slug": "paavathin-nizhal-3",
@@ -594,7 +594,7 @@
     "episode": 3,
     "youtubeUrl": "https://www.youtube.com/shorts/GDtd9c1T3J0",
     "featured": false,
-    "order": 49
+    "order": 50
   },
   {
     "slug": "paavathin-nizhal-2",
@@ -608,7 +608,7 @@
     "episode": 2,
     "youtubeUrl": "https://www.youtube.com/shorts/Au4TAf_fIGs",
     "featured": false,
-    "order": 48
+    "order": 49
   },
   {
     "slug": "paavathin-nizhal-1",
@@ -622,7 +622,7 @@
     "episode": 1,
     "youtubeUrl": "https://www.youtube.com/shorts/zbgy6hGFrIg",
     "featured": false,
-    "order": 47
+    "order": 48
   },
   {
     "slug": "perfect-selfie",
@@ -633,6 +633,18 @@
     "format": "short",
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/TqriYHqVd4o",
+    "featured": false,
+    "order": 47
+  },
+  {
+    "slug": "discover-the-unknown-welcome-to-glrc-tech",
+    "title": "Discover the Unknown! Welcome to GLRC Tech",
+    "tamilTitle": "",
+    "description": "Welcome to GLRC Tech. Every film is a chance to learn something new and explore beyond the ordinary.",
+    "cluster": "stories",
+    "format": "short",
+    "orientation": "portrait",
+    "youtubeUrl": "https://www.youtube.com/shorts/aqsUF5az0rQ",
     "featured": false,
     "order": 46
   },
@@ -830,7 +842,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/lUxQWwbU9Xg",
     "featured": false,
-    "order": 66
+    "order": 67
   },
   {
     "slug": "anna-vs-thangachi-tamil-animation",
@@ -842,7 +854,7 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/dnHz9k9LBWI",
     "featured": false,
-    "order": 67
+    "order": 68
   },
   {
     "slug": "malligaipoo",
@@ -854,6 +866,6 @@
     "orientation": "portrait",
     "youtubeUrl": "https://www.youtube.com/shorts/0vg30HAcSx4",
     "featured": false,
-    "order": 68
+    "order": 69
   }
 ]

@@ -60,7 +60,7 @@ export function Nav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-[11px] tracking-[0.22em] uppercase transition ${
+                className={`text-[11px] tracking-[0.22em] uppercase transition duration-300 ${
                   active ? "text-gold-light" : "text-muted hover:text-ink"
                 }`}
               >
@@ -85,13 +85,13 @@ export function Nav() {
       </div>
 
       {open ? (
-        <div className="border-t border-gold/10 px-6 py-5 md:hidden">
+        <div className="menu-drop border-t border-gold/10 px-6 py-5 md:hidden">
           <div className="grid gap-4">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm tracking-[0.18em] text-gold-light uppercase"
+                className="soft-link text-sm tracking-[0.18em] text-gold-light uppercase"
               >
                 {link.label}
               </Link>

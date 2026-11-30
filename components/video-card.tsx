@@ -13,6 +13,7 @@ function PlayMark({ size }: { size: number }) {
 
 export function VideoCard({
   video,
+  index = 0,
 }: {
   video: Video;
   index?: number;
@@ -22,9 +23,10 @@ export function VideoCard({
 
   return (
     <article
-      className={`group card-gold overflow-hidden transition duration-300 hover:-translate-y-0.5 ${
+      className={`rise-in group card-gold overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)] ${
         portrait ? "rounded-xl" : "rounded-2xl"
       }`}
+      style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
     >
       <Link href={watchHref(video)} className="block">
         <div
@@ -73,7 +75,7 @@ export function VideoCard({
           </div>
           {portrait ? (
             <div className="absolute inset-x-0 bottom-0 space-y-1 p-1.5">
-              <h3 className="font-display line-clamp-2 text-[10px] leading-tight text-gold-light">
+              <h3 className="font-display line-clamp-2 text-[13px] leading-snug text-gold-light">
                 {video.title}
               </h3>
               <span className="btn-gold !gap-0.5 !px-1.5 !py-0.5 text-[8px] !tracking-[0.12em]">

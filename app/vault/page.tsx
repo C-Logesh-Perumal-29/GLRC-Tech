@@ -51,7 +51,7 @@ export default async function VaultPage({ searchParams }: Props) {
         anytime from Studio — they land here for every viewer.
       </p>
 
-      <div className="mt-8 space-y-3">
+      <div className="sticky top-16 z-30 -mx-6 mt-8 space-y-3 border-y border-gold/10 bg-[#020617]/75 px-6 py-3 backdrop-blur-xl">
         <div className="flex flex-wrap gap-2">
           {typeChips.map((chip) => (
             <Link
@@ -88,12 +88,12 @@ export default async function VaultPage({ searchParams }: Props) {
 
       {list.length > 0 ? (
         <section className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((resource) => (
-            <ResourceCard key={resource.id} resource={resource} />
+          {list.map((resource, index) => (
+            <ResourceCard key={resource.id} resource={resource} index={index} />
           ))}
         </section>
       ) : (
-        <p className="mt-16 text-center text-muted">
+        <p className="rise-in mt-16 text-center text-muted">
           {resources.length === 0
             ? "The vault is empty for now. Files added in Studio appear here."
             : "Nothing in this filter yet."}

@@ -16,13 +16,13 @@ export default function AboutPage() {
         Learn something new. Discover something amazing.
       </p>
 
-      <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
+      <div className="rise-in mt-12 grid items-center gap-10 lg:grid-cols-2">
         <Image
           src="/brand/portrait.webp"
           alt="GLRC Tech"
           width={800}
           height={800}
-          className="rounded-[36px] border border-gold/25"
+          className="rounded-[36px] border border-gold/25 transition duration-700 hover:scale-[1.02]"
         />
         <div className="space-y-5 text-base leading-8 text-muted">
           <p>
@@ -49,11 +49,12 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {clusters.map((cluster) => (
+        {clusters.map((cluster, index) => (
           <Link
             key={cluster.id}
             href={`/watch?cluster=${cluster.id}`}
-            className="card-gold rounded-3xl p-5"
+            className="rise-in lift card-gold rounded-3xl p-5"
+            style={{ animationDelay: `${index * 60}ms` }}
           >
             <p className="font-display text-lg text-gold-light">{cluster.label}</p>
             <p className="mt-2 text-sm leading-6 text-muted">{cluster.blurb}</p>
