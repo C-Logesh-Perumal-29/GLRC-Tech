@@ -1,5 +1,6 @@
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
+import { CHANNEL_IGNORE_PATH, youtubeVideoId } from "@/lib/channel-sync";
 import { persistFiles, readJsonFile, removeFiles } from "@/lib/github";
 import type { Resource, Video } from "@/lib/types";
 import { isStudioAuthed } from "@/lib/unlock";
@@ -145,13 +146,26 @@ export async function POST(req: NextRequest) {
     if (idx >= 0) videos[idx] = { ...videos[idx], ...next };
     else videos.push(next);
 
+    const writes: { path: string; content: string }[] = [
+      {
+        path: "content/videos.json",
+        content: JSON.stringify(videos, null, 2) + "\n",
+      },
+    ];
+    const ignored = await readJsonFile<string[]>(CHANNEL_IGNORE_PATH).catch(() => [] as string[]);
+    if (ignored.includes(meta.id)) {
+      writes.push({
+        path: CHANNEL_IGNORE_PATH,
+        content: JSON.stringify(
+          ignored.filter((item) => item !== meta.id),
+          null,
+          2,
+        ) + "\n",
+      });
+    }
+
     const saved = await persistFiles(
-      [
-        {
-          path: "content/videos.json",
-          content: JSON.stringify(videos, null, 2) + "\n",
-        },
-      ],
+      writes,
       originalSlug ? `studio: update video ${next.slug}` : `studio: add video ${next.slug}`,
     );
     return NextResponse.json({
@@ -256,19 +270,30 @@ export async function DELETE(req: NextRequest) {
 
   if (kind === "video") {
     const videos = await readJsonFile<Video[]>("content/videos.json");
+    const removed = videos.find((item) => item.slug === id);
     const next = videos.filter((item) => item.slug !== id);
-    if (next.length === videos.length) {
+    if (!removed) {
       return NextResponse.json({ error: "Film not found" }, { status: 404 });
     }
-    const saved = await persistFiles(
-      [
-        {
-          path: "content/videos.json",
-          content: JSON.stringify(next, null, 2) + "\n",
-        },
-      ],
-      `studio: delete video ${id}`,
-    );
+    const writes: { path: string; content: string }[] = [
+      {
+        path: "content/videos.json",
+        content: JSON.stringify(next, null, 2) + "\n",
+      },
+    ];
+    const removedId = youtubeVideoId(removed.youtubeUrl);
+    if (removedId) {
+      const ignored = await readJsonFile<string[]>(CHANNEL_IGNORE_PATH).catch(
+        () => [] as string[],
+      );
+      if (!ignored.includes(removedId)) {
+        writes.push({
+          path: CHANNEL_IGNORE_PATH,
+          content: JSON.stringify([...ignored, removedId], null, 2) + "\n",
+        });
+      }
+    }
+    const saved = await persistFiles(writes, `studio: delete video ${id}`);
     await removeFiles(thumbPaths(id), `studio: delete thumb ${id}`);
     return NextResponse.json({ ok: true, videos: next, ...saved });
   }

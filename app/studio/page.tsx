@@ -139,6 +139,28 @@ export default function StudioPage() {
     formCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const pullUploads = async () => {
+    setBusy(true);
+    setStatus("Checking YouTube…");
+    const res = await fetch("/api/studio/sync", { method: "POST" });
+    const data = await res.json();
+    if (!data.ok) {
+      setStatus(data.error || "Couldn't pull uploads.");
+      setBusy(false);
+      return;
+    }
+    const added = (data.added || []) as Video[];
+    if (added.length) {
+      setCatalog(data.videos as Video[]);
+      setStatus(
+        `Added ${added.length} from YouTube: ${added.map((video) => video.title).join(" · ")}`,
+      );
+    } else {
+      setStatus("YouTube is already up to date.");
+    }
+    setBusy(false);
+  };
+
   const startAdd = () => {
     setPicked("");
     setDraft(emptyDraft);
@@ -251,8 +273,16 @@ export default function StudioPage() {
           <p className="text-[11px] tracking-[0.22em] text-gold uppercase">GLRC</p>
           <h1 className="font-display text-3xl text-gold-light">Creator Studio</h1>
         </div>
-        <div className="flex items-center gap-2">
-          <button onClick={startAdd} className="btn-gold !py-2 text-[10px]" type="button">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={pullUploads}
+            className="btn-gold !py-2 text-[10px]"
+            type="button"
+            disabled={busy}
+          >
+            Pull uploads
+          </button>
+          <button onClick={startAdd} className="btn-ghost !py-2 text-[10px]" type="button">
             Add film
           </button>
           <button

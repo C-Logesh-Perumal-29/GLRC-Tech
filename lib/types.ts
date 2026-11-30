@@ -21,6 +21,7 @@ export type SiteConfig = {
   tagline: string;
   tamilTagline: string;
   description: string;
+  youtubeChannelId: string;
   social: {
     youtube: string;
     instagram: string;
